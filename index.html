@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 134;
+  var APPV = 135;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -1560,7 +1560,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   }
   window.addEventListener('message', function (e) {
     var mine = e.origin === location.origin;
-    if (!mine && !/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+    if (!mine && !/\.googleusercontent\.com$|^https:\/\/script\.google\.com$|^https:\/\/siwar-edge(?:-[a-z]+)?\.accounting-823\.workers\.dev$/.test(e.origin)) return;   // (v135) صفحات الأنظمة من Cloudflare
     if (e.data && e.data.siwar === 'upd') { updFound(String(e.data.src || 'portal'), mine ? null : e.source); return; }   // (v84) سوار أو نظام يبلّغ بنسخة أحدث
     if (e.data && e.data.siwar === 'upst' && !mine) { upSt(e.source, e.data); return; }   // (v107) النظام يكتب/نموذجه لم يُحفظ أو انتهى
     var d = e.data || {}, ic = d.icon && typeof d.icon === 'object' ? d.icon : null, id = String(d.id || '');
@@ -1570,10 +1570,10 @@ a.btn{display:grid;place-items:center;text-decoration:none}
       if (d.siwar === 'portalReady') { hideSplash(); sendAlive(); portalOk = true; accPortal(true); relReady.then(function () { toPortal({ siwar: 'inst', st: instSt() }); }); try { if (window.SiwarUpd) SiwarUpd.watchDoc(portalWin().document); } catch (x) {} try { var pd = portalWin().document; if (!pd.__upT) { pd.__upT = 1; ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { pd.addEventListener(ev, function () { UPTOUCH = true; AUT.lastIn = Date.now(); }, { capture: true, passive: true }); }); } } catch (x2) {} return; }
       if (d.siwar === 'install') { instAsk(); return; }
       if (d.siwar === 'prep') { onPrep(id || '_', String(d.name || ''), ic, d.rect && typeof d.rect === 'object' ? d.rect : null, typeof d.go === 'string' ? d.go : ''); return; }
-      if (d.siwar === 'open' && /^https:\/\/script\.google\.com\//.test(String(d.url || ''))) { onOpen(id || '_', String(d.url), String(d.name || ''), ic, String(d.src || '')); return; }
+      if (d.siwar === 'open' && /^https:\/\/(script\.google\.com|siwar-edge(?:-[a-z]+)?\.accounting-823\.workers\.dev)\//.test(String(d.url || ''))) { onOpen(id || '_', String(d.url), String(d.name || ''), ic, String(d.src || '')); return; }
       if (d.siwar === 'show' && (frames[id] || SIL[id])) { onShow(id); return; }
       if (d.siwar === 'show') { toPortal({ siwar: 'relaunch', id: id }); return; }
-      if (d.siwar === 'warm' && /^https:\/\/script\.google\.com\//.test(String(d.url || ''))) { onWarm(id, String(d.url), String(d.name || ''), ic); return; }
+      if (d.siwar === 'warm' && /^https:\/\/(script\.google\.com|siwar-edge(?:-[a-z]+)?\.accounting-823\.workers\.dev)\//.test(String(d.url || ''))) { onWarm(id, String(d.url), String(d.name || ''), ic); return; }
       if (d.siwar === 'close') { if (id && SIL[id] && (!frames[id] || frames[id].sil)) { silRestore(id); return; } if (id && frames[id] && !frames[id].ready) dropFrame(id); hideLayer(false); return; }
       if (d.siwar === 'logout') { hideLayer(false); snapClear(); Object.keys(frames).forEach(dropFrame); kvClear(); curClear(); if (d.why !== 'expired') pushDropDevice(); $('push').hidden = true; return; }
       if (d.siwar === 'pushWho') { pushWho(String(d.uid || '').slice(0, 40), String(d.lang || '')); return; }
