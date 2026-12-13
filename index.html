@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 136;
+  var APPV = 137;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -1454,9 +1454,10 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   /* أوامر سوار */
   function onPrep(id, name, icon, rect, go) {
     if (SIL[id]) { markCur(id); curSave(id, SIL[id].go); snapClear(); ldGone(); showLayer(); return; }
-    if (frames[id]) dropFrame(id);
+    var wp = frames[id], keepW = wp && wp.warm && !wp.sil && wp.go === cleanGo(go || '') && (!wp.ul || wp.ul === LANG) && Date.now() - wp.t < 60000;   // (v136) إطار يُسخَّن الآن يبقى ليتبنّاه الفتح
+    if (wp && !keepW) dropFrame(id);
     ldAt = Date.now();
-    pStart(id, 'open');
+    pStart(id, 'open'); if (keepW) { pMark(id, 'adopt'); if (wp.loaded) pMark(id, 'load'); }
     markCur(id); curSave(id);
     snapClear();
     ldGone();
@@ -1473,6 +1474,13 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   }
   function onOpen(id, url, name, icon, src) {
     if (SIL[id]) { var jj = PJ[id]; if (jj) { jj.s = src || ''; pMark(id, 'tix'); } var so = makeFrame(id, url, name, icon, false); if (cur === id) curSave(id, so.go); return so; }
+    // (v136) نظام يُسخَّن الآن في الخلفية ولم يجهز بعد: الضغطة تتبنّى الإطار نفسه بدل إسقاطه وبدء التحميل من الصفر (كانت تضيع 5–9ث)
+    var wo = frames[id];
+    if (wo && wo.warm && !wo.sil && wo.go === goOfUrl(url) && (!wo.ul || wo.ul === LANG) && Date.now() - wo.t < 60000) {
+      wo.warm = false; wo.seen = Date.now(); progUrl = url; wo.adopt = 1;
+      var jw = PJ[id]; if (jw) { jw.s = 'adopt'; pMark(id, 'tix'); }
+      onShow(id); stage(wo.loaded ? .7 : .42, .9); return wo;
+    }
     if (cur !== id || $('prog').className !== 'on') { markCur(id); loaderShow(name, icon, null); showLayer(); }
     progUrl = url;
     var j = PJ[id]; if (j) { j.s = src || ''; pMark(id, 'tix'); }
