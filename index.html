@@ -581,12 +581,12 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 135;
+  var APPV = 136;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
      الضغطة تعيد فتح ذلك النظام وحده على أحدث نسخة (التطبيق لا يُعاد تحميله إلا إن كان هو أو سوار أو نظام آخر أحدث) */
-  var UPSYS = { kawader: 1, analytics: 1, stores: 1, talaf: 1 }, UPF = {}, UPFULL = false, UPW = null, UPC = {};
+  var UPSYS = { kawader: 1, analytics: 1, stores: 1, talaf: 1, tasks: 1 },   /* (v136) والمهام: نشرها يعيد فتح المهام وحدها لا التطبيق كله */ UPF = {}, UPFULL = false, UPW = null, UPC = {};
   // (v111 · طلب محمد) التحديث الإجباري عند الفتح: نسخة أحدث تظهر في أول 20 ثانية من فتح التطبيق وقبل أي لمسة أو كتابة
   // تُطبَّق وحدها (بلا زر)؛ ومن بدأ العمل يظهر له زر «تحديث» كما هو
   var UPT0 = Date.now(), UPTOUCH = false;
@@ -722,7 +722,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     if (document.hidden || offline() || upBusy() || autoTyping()) return false;
     var now = Date.now(), idle = now - AUT.lastIn, inFrame = !!(document.activeElement && document.activeElement.tagName === 'IFRAME');
     if (updAutoOk()) return true;                                            // الفتح قبل أي لمسة
-    if (AUT.visAt && now - AUT.visAt < 20000 && AUT.lastIn <= AUT.visAt) return true;   // عاد من الخلفية ولم يلمس بعد
+    if (AUT.visAt && now - AUT.visAt < 20000 && AUT.lastIn <= AUT.visAt && $('prog').className !== 'on') return true;   // عاد من الخلفية إلى الرئيسية ولم يلمس بعد — (v136) لا داخل نظام: عاد ليعمل فلا يُفاجأ بإعادة فتح
     if ($('prog').className !== 'on' && idle > 8000) return true;             // في الرئيسية بلا نشاط
     return idle > (inFrame ? 180000 : 60000);                               // خمول
   }
@@ -1159,7 +1159,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     p.title = name || T('prog');
     p.allow = 'clipboard-read; clipboard-write; fullscreen; camera; microphone; geolocation; web-share; publickey-credentials-get *; publickey-credentials-create *';
     p.className = 'pf' + (cur === id ? ' cur' : '');
-    var o = { f: p, url: url, name: name, icon: icon, t: Date.now(), seen: warm ? 0 : Date.now(), tries: old ? old.tries : 0, n: ++seq, uf: uf, go: goOfUrl(url), ul: (/[?&]ul=(en|ar)(?:&|$)/.exec(String(url)) || [])[1] || '' };
+    var o = { f: p, url: url, cf: /\.workers\.dev\//.test(String(url)), name: name, icon: icon, t: Date.now(), seen: warm ? 0 : Date.now(), tries: old ? old.tries : 0, n: ++seq, uf: uf, go: goOfUrl(url), ul: (/[?&]ul=(en|ar)(?:&|$)/.exec(String(url)) || [])[1] || '' };
     if (SIL[id]) { o.sil = true; p.style.opacity = '0'; p.className = 'pf'; o.go = o.go || SIL[id].go; }
     if (warm) { o.seen = -o.n; o.warm = true; pStart(id, 'warm'); }
     else if (!PJ[id]) pStart(id, 'open');
@@ -1174,12 +1174,13 @@ a.btn{display:grid;place-items:center;text-decoration:none}
         if (o.sil) { silRestore(id); return; }
         if ((rt[id] || 0) < 2) { rt[id] = (rt[id] || 0) + 1; ufFlip(); if (cur === id) relaunch(id, false); else dropFrame(id); }
         else markReady(id, 'nosig');   // صفحة بلا إشارة (نادر): تُعرض كما هي
-      }, 1200);
+      }, o.cf ? 6000 : 1200);   // (v136) صفحة Cloudflare تُحمّل النظام بعد onload: مهلة أطول قبل الحكم عليها
     };
     // حد أقصى للانتظار
     o.wd = setTimeout(function () {
       if (frames[id] !== o || o.ready) return;
       if (o.sil) { silRestore(id); return; }
+      if (!o.loaded && healthy(o)) o.loaded = true;   // (v136) أرسل إشارة من الحارس: حي وإن تأخر onload، فلا يُعاد فتحه
       if (!o.loaded) {
         if (offline()) { rt[id] = 0; if (cur === id) loaderErr(); else dropFrame(id); }
         else if ((rt[id] || 0) < 2) { rt[id] = (rt[id] || 0) + 1; ufFlip(); if (cur === id) relaunch(id, true); else dropFrame(id); }
