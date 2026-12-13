@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 137;
+  var APPV = 138;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -910,7 +910,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   /* ── فتح البرنامج داخل التطبيق ──
      كل نظام في إطار خاص به يبقى حياً بعد العودة لسوار (حتى MAXF أنظمة)، فالرجوع إليه فوري.
      شاشة الفتح تظهر مع الضغطة وتتقدّم مع مراحل الفتح الفعلية، وتختفي حين يقول النظام إنه جاهز. */
-  var MAXF = iOS || /Android/.test(ua) ? 3 : 5, FRAME_AGE = 6 * 3600000;   // كل الأنظمة الخمسة تبقى مفتوحة على الكمبيوتر، وثلاثة على الجوال: الرجوع لنظام فُتح فوري بلا تحميل
+  var MOBF = iOS || /Android/.test(ua), MAXF = MOBF ? 2 : 5,   /* (v138 · مراجعة هشام) الجوال: نظامان مفتوحان معاً بدل ثلاثة (ذاكرة الجوال تبطئ النظام الظاهر) */ FRAME_AGE = 6 * 3600000;   // كل الأنظمة الخمسة تبقى مفتوحة على الكمبيوتر، وثلاثة على الجوال: الرجوع لنظام فُتح فوري بلا تحميل
   var frames = {}, cur = '', seq = 0, rt = {};
   // (v92) إعادة الفتح الصامتة: الشاشة القديمة تبقى ظاهرة وقابلة للاستعمال، والنسخة الجديدة تُفتح خلفها وتحل محلها حين تجهز
   var SIL = {};
@@ -1505,7 +1505,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     langTo(id);
     if (aged) { if (o.ready && !offline()) relaunchSoft(id); else { dropFrame(id); relaunch(id, true); } }
   }
-  function onWarm(id, url, name, icon) { if (!frames[id]) makeFrame(id, url, name, icon, true); }
+  function onWarm(id, url, name, icon) { if (MOBF && cur && $('prog').className === 'on') return; if (!frames[id]) makeFrame(id, url, name, icon, true); }   // (v138) الجوال لا يسخّن نظاماً آخر وهو يعمل داخل نظام
   function hideLayer(fromHistory) {
     if ($('prog').className !== 'on') return;
     $('prog').className = ''; $('prog').setAttribute('aria-hidden', 'true'); $('home').hidden = true;
