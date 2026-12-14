@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 139;
+  var APPV = 140;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -1152,7 +1152,19 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   function healthy(o) { return o.held || o.ready || o.alive; }
   // التسخين في سوار يبدأ النظام التالي حين يرسل هذا أول إشارة (أو يُغلق)، فلا تُفتح الأنظمة كلها معاً
   function warmedSay(o, id) { if (o.warm && !o.wsaid) { o.wsaid = 1; toPortal({ siwar: 'warmed', id: id }); } }
+  /* (v140 · قرار محمد 14 ديسمبر ق5) تجربة صفحة المهام من Cloudflare على أجهزته وحده: تُفعَّل بفتح التطبيق مرة بـ ?cft=1 (وتُلغى بـ ?cft=0)،
+     وتنتهي وحدها بعد 3 أيام. الرابط نفسه بالتذكرة يُفتح من صفحة Cloudflare، وإن فشلت أي خطوة تعود الصفحة إلى جوجل تلقائياً */
+  var CFT_URL = 'https://siwar-edge.accounting-823.workers.dev/t';
+  try { var cq = /[?&]cft=([01])/.exec(location.search); if (cq) { if (cq[1] === '1') localStorage.setItem('SIWAR_CFT', String(Date.now())); else localStorage.removeItem('SIWAR_CFT'); } } catch (e) {}
+  function cftOn() { try { var t = Number(localStorage.getItem('SIWAR_CFT') || 0); if (t && Date.now() - t < 3 * 864e5) return true; if (t) localStorage.removeItem('SIWAR_CFT'); } catch (e) {} return false; }
+  function cfTasks(id, url) {
+    var m = /^https:\/\/script\.google\.com\/(?:a\/macros\/[^\/]+|macros)\/s\/AKfycbzLbdG51rlhNa_bVHiQWmyauZBLNlfGbUD4GJHDkQLqJVxw2jKd0uwzP0B0pVmT3b0\/exec(\?[^#]*)$/.exec(String(url || ''));
+    if (!m || !cftOn()) return url;
+    var ok = true; try { new URLSearchParams(m[1]).forEach(function (v, k) { if (['sso', 'st', 'go', 'ul', 'page'].indexOf(k) < 0) ok = false; }); } catch (e) { ok = false; }
+    return ok ? CFT_URL + m[1] : url;
+  }
   function makeFrame(id, url, name, icon, warm) {
+    url = cfTasks(id, url);
     var old = frames[id]; if (old) dropFrame(id, true);
     var p = document.createElement('iframe');
     p.setAttribute('credentialless', '');
@@ -1163,6 +1175,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     if (SIL[id]) { o.sil = true; p.style.opacity = '0'; p.className = 'pf'; o.go = o.go || SIL[id].go; }
     if (warm) { o.seen = -o.n; o.warm = true; pStart(id, 'warm'); }
     else if (!PJ[id]) pStart(id, 'open');
+    if (o.cf) pMark(id, 'cf', 1);   // (v140) صف الأداء يبيّن أن الصفحة فُتحت من Cloudflare
     frames[id] = o;
     p.onload = function () {
       if (frames[id] !== o || o.loaded) return;
