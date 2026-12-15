@@ -3169,6 +3169,7 @@ function applyLang() {
   instSync();
   applyBrand();
   if (S.user) { renderUserChrome(); renderHome(); }
+  try { if (S.user && S.screen && S.screen !== 'login') navLbl(S.screen); } catch (e) {}
   if (S.screen === 'admin' && S.admin) renderAdmin();
   if (S.inApp) try { window.top.postMessage({ siwar: 'lang', lang: S.lang }, '*'); } catch (e) {}
 }
@@ -3212,18 +3213,23 @@ function langFlush() {
 document.addEventListener('visibilitychange', () => { if (document.hidden && LG.t) langFlush(); });
 
 const deb = (f, ms) => { let tm; return () => { clearTimeout(tm); tm = setTimeout(f, ms || 120); }; };
+// (15 ديسمبر · ترجمة) زر «لوحة الإدارة/البرامج» يُكتب بلغة الواجهة الحالية — ويُعاد عند تبديل اللغة لا عند التنقل فقط
+function navLbl(screen) {
+  const nav = $('#navBtn');
+  if (!nav) return;
+  const isAdmin = myRank() >= RANK.supervisor;
+  nav.hidden = !isAdmin;
+  if (isAdmin) nav.innerHTML = screen === 'admin' ? ic('grid') + '<span>' + esc(t('programs')) + '</span>' : ic('shield') + '<span>' + esc(t('adminPanel')) + '</span>';
+  // (pv18) القائمة المنسدلة: «لوحة الإدارة» في الرئيسية و«البرامج» داخل الإدارة (زر الشريط العلوي مخفي في الجوال)
+  const ma = $('#menuAdmin'); if (ma && isAdmin) ma.innerHTML = screen === 'admin' ? ic('grid') + '<span>' + esc(t('programs')) + '</span>' : ic('shield') + '<span>' + esc(t('adminPanel')) + '</span>';
+}
 function show(screen) {
   if (screen === 'home' && S.homeDirty) { S.homeDirty = false; renderHome(); }
   S.screen = screen; navSave();
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + screen));
   try { if (U.dirty) uBar(); } catch (e) {}
   $('#topbar').hidden = screen === 'login';
-  const nav = $('#navBtn');
-  const isAdmin = myRank() >= RANK.supervisor;
-  nav.hidden = !isAdmin;
-  if (isAdmin) nav.innerHTML = screen === 'admin' ? ic('grid') + '<span>' + esc(t('programs')) + '</span>' : ic('shield') + '<span>' + esc(t('adminPanel')) + '</span>';
-  // (pv18) القائمة المنسدلة: «لوحة الإدارة» في الرئيسية و«البرامج» داخل الإدارة (زر الشريط العلوي مخفي في الجوال)
-  const ma = $('#menuAdmin'); if (ma && isAdmin) ma.innerHTML = screen === 'admin' ? ic('grid') + '<span>' + esc(t('programs')) + '</span>' : ic('shield') + '<span>' + esc(t('adminPanel')) + '</span>';
+  navLbl(screen);
   window.scrollTo(0, 0);
   vaultFabSync();
 }
