@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 141;
+  var APPV = 142;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -1714,7 +1714,10 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     var fs = shrFiles(d), text = typeof d.text === 'string' ? d.text.slice(0, 500) : '';
     if (fs.length > 1 && !shrCan(fs)) fs = fs.slice(0, 1);
     if (!shrCan(fs)) { reply('noshare'); return; }
-    var data = { files: fs }; if (text) data.text = text;
+    // (v142 · 16 ديسمبر · ملاحظة محمد: واتساب يرسل الرسالة المكتوبة ولا يرسل الصورة على ويندوز وآيفون وأندرويد)
+    // المشاركة بالملفات وحدها؛ النص لا يُضاف إليها لأن واتساب يأخذ النص ويترك الصورة. النص يُنسخ قبلها ليُلصق تعليقاً على الصورة إن أراده المستخدم
+    var data = { files: fs };
+    if (text) try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {}); } catch (e) {}
     var go = function (fromSheet) {
       var p;
       try { p = navigator.share(data); } catch (e) { p = Promise.reject(e); }

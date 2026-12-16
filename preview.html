@@ -898,7 +898,10 @@ iframe{border:0;display:block;width:100%;height:100%;background:var(--bg)}
     var fs = shrFiles(d), text = typeof d.text === 'string' ? d.text.slice(0, 500) : '';
     if (fs.length > 1 && !shrCan(fs)) fs = fs.slice(0, 1);
     if (!shrCan(fs)) { reply('noshare'); return; }
-    var data = { files: fs }; if (text) data.text = text;
+    // (v142 · 16 ديسمبر · ملاحظة محمد: واتساب يرسل الرسالة المكتوبة ولا يرسل الصورة على ويندوز وآيفون وأندرويد)
+    // المشاركة بالملفات وحدها؛ النص لا يُضاف إليها لأن واتساب يأخذ النص ويترك الصورة. النص يُنسخ قبلها ليُلصق تعليقاً على الصورة إن أراده المستخدم
+    var data = { files: fs };
+    if (text) try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {}); } catch (e) {}
     var go = function (fromSheet) {
       var p;
       try { p = navigator.share(data); } catch (e) { p = Promise.reject(e); }
