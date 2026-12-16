@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 142;
+  var APPV = 143;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -1632,6 +1632,8 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     }
     if (d.siwar === 'refreshok') { if (o.rfT) { clearTimeout(o.rfT); o.rfT = 0; } return; }
     if (d.siwar === 'share') { shareIn(d, e.source, e.origin); return; }
+    if (d.siwar === 'waClip') { waClip(d, e.source, e.origin); return; }
+    if (d.siwar === 'waOpen') { waOpen(d); return; }
     if (d.siwar === 'kv') { kvOp(fid, d, e.source, e.origin); return; }
     if (d.siwar === 'snap') { snapIn(fid, d); return; }
     if (d.siwar === 'navok') { if (o.nav !== e.source) { o.nav = e.source; if (o.ready) sendAlive(); } return; }
@@ -1732,6 +1734,31 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     go(false);
   }
   window.__shareIn = shareIn;   // للاختبار
+  /* (v143 · 16 ديسمبر · طلب محمد) الكمبيوتر: إرسال واتساب بلا قائمة مشاركة — إطار Apps Script لا يُسمح له بنسخ الصورة داخل التطبيق،
+     فتنسخها هذه الصفحة ثم تفتح تطبيق واتساب مباشرة والنص مكتوب فيه، ويلصق المستخدم الصورة (Ctrl+V). إن لم يُفتح التطبيق خلال 1.5ث فـwa.me */
+  function waClip(d, src, origin) {
+    var rid = String(d.rid || '').slice(0, 40), reply = function (st) { try { src.postMessage({ siwar: 'waClipRes', rid: rid, st: st }, origin); } catch (e) {} };
+    var f = d.file;
+    if (!(f instanceof Blob) || !f.size || f.size > 25 * 1048576 || String(f.type || '') !== 'image/png') { reply('fail'); return; }
+    try {
+      if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) throw new Error('noclip');
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': f })]).then(function () { reply('copied'); }, function () { reply('fail'); });
+    } catch (e) { reply('fail'); }
+  }
+  function waOpen(d) {
+    var app = String(d.app || ''), web = String(d.web || '');
+    if (!/^whatsapp:\/\/send\?/.test(app)) app = '';
+    if (!/^https:\/\/(wa\.me|web\.whatsapp\.com)\//.test(web)) web = '';
+    if (d.mode === 'web' || !app) { if (web) try { window.open(web, d.mode === 'web' ? 'siwar_wa_web' : '_blank'); } catch (e) {} return; }
+    var left = false, on = function () { left = true; };
+    window.addEventListener('blur', on, true); document.addEventListener('visibilitychange', on);
+    try { var a = document.createElement('a'); a.href = app; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+    setTimeout(function () {
+      window.removeEventListener('blur', on, true); document.removeEventListener('visibilitychange', on);
+      if (!left && web && document.visibilityState !== 'hidden') try { window.open(web, '_blank'); } catch (e) {}
+    }, 1500);
+  }
+  window.__waClip = waClip; window.__waOpen = waOpen;   // للاختبار
   lz(function () {
     $('shrX').onclick = shrClose;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && SHR) shrClose(); });
