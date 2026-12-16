@@ -581,7 +581,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   var swr = null, swAt = Date.now(), updGoing = false, swReady = null, swRes = null;
   swReady = new Promise(function (r) { swRes = r; });
   /* (v94) رقم نسخة هذه الصفحة، ويساوي دائماً رقم CACHE في sw.js (يُرفعان معاً) */
-  var APPV = 143;
+  var APPV = 144;
   var UFL = 'siwar_upd_flow', UPN = 'siwar_upd_pend';
   function lsj(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
   /* (v107) كوادر والتحليلات والمخازن والرقابة: كل نظام يقارن بصمة واجهته المنشورة بما فُتح به، ويبلّغ مرة واحدة (upd) وهو غير مشغول.
@@ -1633,6 +1633,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     if (d.siwar === 'refreshok') { if (o.rfT) { clearTimeout(o.rfT); o.rfT = 0; } return; }
     if (d.siwar === 'share') { shareIn(d, e.source, e.origin); return; }
     if (d.siwar === 'waClip') { waClip(d, e.source, e.origin); return; }
+    if (d.siwar === 'waClipData') { waClipData(d); return; }
     if (d.siwar === 'waOpen') { waOpen(d); return; }
     if (d.siwar === 'kv') { kvOp(fid, d, e.source, e.origin); return; }
     if (d.siwar === 'snap') { snapIn(fid, d); return; }
@@ -1736,15 +1737,29 @@ a.btn{display:grid;place-items:center;text-decoration:none}
   window.__shareIn = shareIn;   // للاختبار
   /* (v143 · 16 ديسمبر · طلب محمد) الكمبيوتر: إرسال واتساب بلا قائمة مشاركة — إطار Apps Script لا يُسمح له بنسخ الصورة داخل التطبيق،
      فتنسخها هذه الصفحة ثم تفتح تطبيق واتساب مباشرة والنص مكتوب فيه، ويلصق المستخدم الصورة (Ctrl+V). إن لم يُفتح التطبيق خلال 1.5ث فـwa.me */
+  // (v144 · 16 ديسمبر 17:58) النسخ يبدأ هنا فوراً مع الضغطة (pend) بصورة «قيد التجهيز» فيُقبل والصفحة في المقدمة، وتُرسل الصورة لاحقاً (waClipData)
+  //  فيكتمل النسخ ولو فُتح واتساب في الأثناء. كانت الصفحة تنسخ بعد تجهيز الصورة، وواتساب لا يُفتح إلا بعدها
+  var WAPEND = {};
   function waClip(d, src, origin) {
     var rid = String(d.rid || '').slice(0, 40), reply = function (st) { try { src.postMessage({ siwar: 'waClipRes', rid: rid, st: st }, origin); } catch (e) {} };
-    var f = d.file;
-    if (!(f instanceof Blob) || !f.size || f.size > 25 * 1048576 || String(f.type || '') !== 'image/png') { reply('fail'); return; }
+    var okBlob = function (f) { return f instanceof Blob && f.size && f.size <= 25 * 1048576 && String(f.type || '') === 'image/png'; };
+    var item;
+    if (d.pend) {
+      var pr = new Promise(function (res, rej) {
+        WAPEND[rid] = function (f) { delete WAPEND[rid]; if (okBlob(f)) res(f); else rej(new Error('nofile')); };
+        setTimeout(function () { if (WAPEND[rid]) { delete WAPEND[rid]; rej(new Error('late')); } }, 28000);
+      });
+      item = pr;
+    } else {
+      if (!okBlob(d.file)) { reply('fail'); return; }
+      item = d.file;
+    }
     try {
       if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) throw new Error('noclip');
-      navigator.clipboard.write([new ClipboardItem({ 'image/png': f })]).then(function () { reply('copied'); }, function () { reply('fail'); });
-    } catch (e) { reply('fail'); }
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': item })]).then(function () { reply('copied'); }, function () { reply('fail'); });
+    } catch (e) { delete WAPEND[rid]; reply('fail'); }
   }
+  function waClipData(d) { var f = WAPEND[String(d.rid || '').slice(0, 40)]; if (f) f(d.file); }
   function waOpen(d) {
     var app = String(d.app || ''), web = String(d.web || '');
     if (!/^whatsapp:\/\/send\?/.test(app)) app = '';
