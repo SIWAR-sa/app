@@ -2164,6 +2164,10 @@ html.dk .rp-k-self { background: rgba(120,140,180,.18); color: #B9C6E0; } html.d
 @media (max-width: 959px) { .login-card .brand-block::after, [data-theme] .login-card .brand-block::after { content: none !important; display: none !important; } }
 @media (min-width: 960px) { [data-theme="luxe"] .login-card .brand-block { background: linear-gradient(160deg, #FBF4E8 0%, #F3E6D2 55%, #EBDABF 100%); } }
 @media (prefers-reduced-motion: reduce) { #screen-login::after, .brand-block::before, .brand-logo::after, .lg-tips, .login-card .brand-block::after, .login-card .view.on > * { animation: none !important; } }
+
+/* (23 ديسمبر · قاعدة ج) الزر الأساسي أولاً على اليمين و«رجوع» آخراً على اليسار */
+.modal-foot { grid-template-columns: 1.35fr 1fr; }
+.modal-foot > .btn-ghost, .savebar-actions > [data-u="back"] { order: 2; }
 </style>
 <body>
 
@@ -2472,7 +2476,7 @@ const I18N = {
     role_owner: 'مالك النظام', role_admin: 'مدير النظام', role_supervisor: 'مشرف المستخدمين', role_user: 'مستخدم', uiLang: 'لغة الواجهة', lang_ar: 'العربية', lang_en: 'English',
     resetPin: 'كلمة مرور مؤقتة جديدة', lastLogin: 'آخر دخول', neverLogged: 'لم يدخل بعد', noUrl: 'لم يُضبط الرابط', you: 'أنت',
     resetReq: 'طلب إعادة تعيين', appsCount: 'البرامج: {n}',
-    save: 'حفظ', cancel: 'إلغاء', delete: 'حذف', edit: 'تعديل', confirm: 'تأكيد', discard: 'تراجع', refresh: 'تحديث', apply: 'اعتماد',
+    save: 'حفظ', cancel: 'رجوع', delete: 'حذف', edit: 'تعديل', confirm: 'تأكيد', discard: 'تراجع', refresh: 'تحديث', apply: 'اعتماد',
     changes: 'تغييرات غير محفوظة: {n}', user: 'المستخدم', all: 'الكل',
     defaultTheme: 'شكل الواجهة الافتراضي', general: 'الإعدادات العامة', portalNameAr: 'الاسم بالعربية', portalNameEn: 'الاسم بالإنجليزية',
     logoUrl: 'رابط الشعار والأيقونة', installUrl: 'رابط التطبيق (للتثبيت)', mailTitle: 'رسالة الدعوة', importUsers: 'استيراد', importTitle: 'استيراد مستخدمين', importHint: 'الصق من Excel أو اختر ملف CSV — الأعمدة بالترتيب: البريد، الاسم بالعربية، الاسم بالإنجليزية (اختياري).', importFile: 'اختيار ملف CSV', importSend: 'إرسال بيانات الدخول لكل مستخدم على بريده', importReady: 'جاهز للإضافة: {n}', importBad: 'به مشكلة: {n}', importGo: 'إضافة', importDone: 'أُضيف {n} مستخدم', importMailed: 'وأُرسلت بيانات الدخول إلى {n}', why_email: 'بريد غير صحيح', why_exists: 'مسجّل من قبل', why_name: 'بلا اسم', why_forbidden: 'غير مسموح', why_mail: 'تعذّر الإرسال', why_dup: 'مكرر في القائمة', act_USER_IMPORT: 'استيراد مستخدمين', pairTitle: 'ربط برنامج بسوار | SIWAR', pairIntro: 'وصل طلب ربط من برنامج. بعد الموافقة يُفتح البرنامج من سوار | SIWAR بكلمة مرور سوار | SIWAR نفسها.', pairProgUrl: 'رابط البرنامج', pairWhich: 'أي برنامج في سوار | SIWAR هذا؟', pairNew: 'برنامج جديد', pairPick: 'اختر البرنامج…', pairHasUrl: 'له رابط آخر سيُستبدل', pairApprove: 'موافقة وربط', pairDoneTitle: 'تم ربط البرنامج', pairDoneBody: 'أصبح البرنامج يُفتح من سوار | SIWAR مباشرة بكلمة مرور سوار | SIWAR. امنح المستخدمين صلاحيته من تبويب «الصلاحيات».', pairFailTitle: 'لم يكتمل الربط', pairFail_NONCE: 'انتهت مهلة طلب الربط. افتح رابط الربط من البرنامج مرة أخرى.', pairFail_PORTAL: 'البرنامج مرتبط بسوار | SIWAR أخرى في حارسه.', pairFail_VERIFY: 'تعذّر على البرنامج التحقق من سوار | SIWAR. تأكد أن نشر سوار | SIWAR: Who has access: Anyone.', pairFail_old_guard: 'ملف الحارس في البرنامج قديم ولا يدعم الربط التلقائي.', pairFail_other: 'تعذّر الوصول إلى البرنامج. تأكد أن نشره: Who has access: Anyone، ثم أعد المحاولة.', pairOwnerOnly: 'ربط البرامج لمالك سوار | SIWAR فقط', act_APP_PAIR: 'ربط برنامج', swIcons: 'أيقونات سوار | SIWAR', swNone: 'بدون', swSize: 'الحجم', sw_crimson: 'قرمزي', sw_ruby: 'ياقوتي أحمر', sw_bordeaux: 'بوردو', sw_rose: 'وردي داكن', sw_mulberry: 'توتي', sw_fuchsia: 'فوشي عميق', sw_amethyst: 'جمشتي', sw_aubergine: 'باذنجاني', sw_violet: 'بنفسجي ملكي', sw_indigo: 'نيلي', sw_cobalt: 'كوبالت', sw_royal: 'أزرق ملكي', sw_navylight: 'كحلي', sw_navy: 'كحلي غامق', sw_navydeep: 'كحلي ليلي', sw_slate: 'أزرق رمادي', sw_ocean: 'أزرق محيطي', sw_petrol: 'بترولي', sw_teal: 'فيروزي داكن', sw_emerald: 'زمردي', sw_jade: 'يشمي', sw_sage: 'أخضر رمادي', sw_forest: 'أخضر غابات', sw_moss: 'طحلبي', sw_olive: 'زيتوني', sw_graphite: 'جرافيتي', sw_blackblue: 'أسود مزرق', sw_onyx: 'أسود أونيكس', sw_black: 'أسود فحمي', sw_hmidnight: 'كحلي ملكي', hpetrol: 'زمردي ملكي', hcharcoal: 'أسود ملكي', hespresso: 'عنابي ملكي', hgold: 'نيلي ملكي', jruby: 'ياقوت داكن', sw_jemerald: 'زمردي ملكي', sw_jsapphire: 'ياقوت أزرق', sw_jpetrol: 'بترولي ملكي', sw_jplum: 'باذنجاني ملكي', orderApps: 'ترتيب أنظمتي', orderDefault: 'الترتيب الافتراضي', moveUp: 'تحريك لأعلى', moveDown: 'تحريك لأسفل', mailSubject: 'عنوان الرسالة', mailGreeting: 'التحية', mailIntro: 'رسالة الترحيب', mailFeatT: 'عنوان ما تقدمه الواجهة', mailFeatures: 'ما تقدمه الواجهة (سطر لكل ميزة: رمز وعنوان | وصف)', mailApps: 'عنوان قائمة الأنظمة', mailTips: 'معلومات مفيدة (سطر لكل معلومة)', mailClosing: 'الخاتمة والتوقيع', mailVarsT: 'إدراج متغير:', v_name: 'الاسم', v_email: 'البريد', v_username: 'اسم المستخدم', v_password: 'كلمة المرور المؤقتة', v_portal: 'اسم النظام', v_link: 'رابط الدخول', v_date: 'التاريخ', mailHint: 'النص واحد للجميع، والمتغيرات تُملأ لكل مستخدم ببياناته هو فقط. بطاقة بيانات الدخول وخطوات الدخول والأنظمة المتاحة (بأسمائها ووصفها) تُضاف تلقائياً، وكلمة المرور لا تظهر في المعاينة.', mailReset: 'النص الافتراضي', preview: 'معاينة', installApp: 'تثبيت التطبيق', webAppUrl: 'رابط النشر', healthTitle: 'الفحص الشامل', runCheck: 'تشغيل الفحص',
@@ -2554,7 +2558,7 @@ const I18N = {
     role_owner: 'System owner', role_admin: 'System admin', role_supervisor: 'User supervisor', role_user: 'User', uiLang: 'Interface language', lang_ar: 'العربية', lang_en: 'English',
     resetPin: 'New temporary password', lastLogin: 'Last sign-in', neverLogged: 'Never signed in', noUrl: 'URL not set', you: 'You',
     resetReq: 'Reset requested', appsCount: 'Apps: {n}',
-    save: 'Save', cancel: 'Cancel', delete: 'Delete', edit: 'Edit', confirm: 'Confirm', discard: 'Discard', refresh: 'Refresh', apply: 'Apply',
+    save: 'Save', cancel: 'Back', delete: 'Delete', edit: 'Edit', confirm: 'Confirm', discard: 'Discard', refresh: 'Refresh', apply: 'Apply',
     changes: 'Unsaved changes: {n}', user: 'User', all: 'All',
     defaultTheme: 'Default interface style', general: 'General settings', portalNameAr: 'Portal name (Arabic)', portalNameEn: 'Portal name (English)',
     logoUrl: 'Logo & icon URL', installUrl: 'App link (for installing)', mailTitle: 'Invitation email', importUsers: 'Import', importTitle: 'Import users', importHint: 'Paste from Excel or choose a CSV file — columns in order: email, Arabic name, English name (optional).', importFile: 'Choose CSV file', importSend: 'Email each user their own sign-in details', importReady: 'Ready to add: {n}', importBad: 'With problems: {n}', importGo: 'Add', importDone: '{n} users added', importMailed: 'sign-in details sent to {n}', why_email: 'Invalid email', why_exists: 'Already registered', why_name: 'No name', why_forbidden: 'Not allowed', why_mail: 'Could not send', why_dup: 'Duplicate in list', act_USER_IMPORT: 'Users imported', pairTitle: 'Link an app to the portal', pairIntro: 'An app asked to be linked. Once approved it opens from the portal with the portal password.', pairProgUrl: 'App URL', pairWhich: 'Which portal app is this?', pairNew: 'New app', pairPick: 'Choose the app…', pairHasUrl: 'its other link will be replaced', pairApprove: 'Approve & link', pairDoneTitle: 'App linked', pairDoneBody: 'The app now opens straight from the portal with the portal password. Grant users access from the Access tab.', pairFailTitle: 'Linking not completed', pairFail_NONCE: 'The link request expired. Open the link page from the app again.', pairFail_PORTAL: 'The app guard points to a different portal.', pairFail_VERIFY: 'The app could not verify the portal. Make sure the portal deployment is: Who has access: Anyone.', pairFail_old_guard: 'The app guard file is old and does not support automatic linking.', pairFail_other: 'Could not reach the app. Make sure it is deployed with Who has access: Anyone, then try again.', pairOwnerOnly: 'Only the portal owner can link apps', act_APP_PAIR: 'App linked', swIcons: 'سوار | SIWAR icons', swNone: 'None', swSize: 'Size', sw_crimson: 'Crimson', sw_ruby: 'Ruby', sw_bordeaux: 'Bordeaux', sw_rose: 'Dark rose', sw_mulberry: 'Mulberry', sw_fuchsia: 'Deep fuchsia', sw_amethyst: 'Amethyst', sw_aubergine: 'Aubergine', sw_violet: 'Royal violet', sw_indigo: 'Indigo', sw_cobalt: 'Cobalt', sw_royal: 'Royal blue', sw_navylight: 'Navy', sw_navy: 'Dark navy', sw_navydeep: 'Midnight navy', sw_slate: 'Slate blue', sw_ocean: 'Ocean', sw_petrol: 'Petrol', sw_teal: 'Dark teal', sw_emerald: 'Emerald', sw_jade: 'Jade', sw_sage: 'Sage', sw_forest: 'Forest', sw_moss: 'Moss', sw_olive: 'Olive', sw_graphite: 'Graphite', sw_blackblue: 'Blue black', sw_onyx: 'Onyx black', sw_black: 'Charcoal black', sw_hmidnight: 'Royal navy', hpetrol: 'Royal emerald', hcharcoal: 'Royal black', hespresso: 'Royal wine', hgold: 'Royal indigo', jruby: 'Deep ruby', sw_jemerald: 'Royal emerald', sw_jsapphire: 'Sapphire', sw_jpetrol: 'Royal petrol', sw_jplum: 'Royal plum', orderApps: 'Arrange my systems', orderDefault: 'Default order', moveUp: 'Move up', moveDown: 'Move down', mailSubject: 'Subject', mailGreeting: 'Greeting', mailIntro: 'Welcome message', mailFeatT: 'Features title', mailFeatures: 'What the interface offers (one per line: icon title | description)', mailApps: 'Systems list title', mailTips: 'Good to know (one per line)', mailClosing: 'Closing & signature', mailVarsT: 'Insert variable:', v_name: 'Name', v_email: 'Email', v_username: 'Username', v_password: 'Temp password', v_portal: 'System name', v_link: 'Sign-in link', v_date: 'Date', mailHint: 'One text for everyone; variables are filled with each user’s own data only. The sign-in card, steps and available systems (with descriptions) are added automatically, and the password never shows in the preview.', mailReset: 'Default text', preview: 'Preview', installApp: 'Install app', webAppUrl: 'Deployment URL', healthTitle: 'Health check', runCheck: 'Run check',
@@ -4557,7 +4561,7 @@ function uProfile() {
     '<div class="field"><span>' + RX('مسميات جسر التي تأخذ هذه الوظيفة', 'Jisr titles that take this job title') + '</span><div class="u-chips">' + (f.titles || []).map(x => '<span class="chip on">' + esc(x) + ' <button class="u-x" data-u="fDelTitle" data-t="' + esc(x) + '" aria-label="' + RX('حذف', 'Remove') + '">' + ic('x') + '</button></span>').join('') +
     '<select class="inp u-add" data-uc="fAddTitle"><option value="">' + RX('+ إضافة مسمى', '+ Add title') + '</option>' + Object.keys(allTitles).sort().filter(x => (f.titles || []).indexOf(x) < 0).map(x => '<option>' + esc(x) + '</option>').join('') + '</select></div>' +
     '<small class="hint">' + (S.lang === 'en' ? 'Linked to ' + holders + (holders === 1 ? ' person' : ' people') + ' now.' : 'مرتبطة الآن بـ ' + holders + ' موظفاً.') + '</small></div></div>' + jbRolesLine() + '</section>' +
-    '<div class="savebar u-savebar"><b>' + RX('الوظيفة لا تمنح صلاحيات', 'A job title grants no permissions') + '</b><div class="savebar-actions"><button class="btn btn-ghost" data-u="back">' + ic('undo') + '<span>' + RX('إلغاء', 'Cancel') + '</span></button><button class="btn btn-primary" data-u="saveProfile">' + ic('save') + '<span>' + RX('حفظ الوظيفة', 'Save job title') + '</span></button></div></div>';
+    '<div class="savebar u-savebar"><b>' + RX('الوظيفة لا تمنح صلاحيات', 'A job title grants no permissions') + '</b><div class="savebar-actions"><button class="btn btn-ghost" data-u="back">' + ic('undo') + '<span>' + RX('رجوع', 'Back') + '</span></button><button class="btn btn-primary" data-u="saveProfile">' + ic('save') + '<span>' + RX('حفظ الوظيفة', 'Save job title') + '</span></button></div></div>';
 }
 // ترحيل صلاحيات الوظائف إلى أدوار: معاينة أولاً، ولا يُطبَّق شيء إلا بـ «تطبيق»
 async function jbMigrate() {
@@ -5436,7 +5440,7 @@ function rpBulkOpen() {
       apps.map(a => { const roles = uRolesAll().filter(r => r.kind === 'app' && r.app === a.id && !r.archived).sort((x, y) => x.sort - y.sort);
         const c = (v, t, cls) => '<button type="button" class="rp-chip' + (v === '__' ? ' on' : '') + (cls || '') + '" data-u="rpBk" data-app="' + esc(a.id) + '" data-v="' + esc(v) + '">' + t + '</button>';
         return '<div class="rp-bkr"><div class="rp-sh">' + uIcon(a) + '<b>' + esc(L(a, 'name')) + '</b></div><div class="rp-chips" data-bk="' + esc(a.id) + '">' + c('__', RX('لا تغيير', 'No change'), ' rp-nc') + c('', RX('تلقائي', 'Auto'), ' rp-auto') + roles.map(r => c(r.id, esc(rlName(r)))).join('') + (uDeclared(a.id) ? '' : c('yes', RX('يدخل', 'Has access'))) + c('off', RX('بلا وصول', 'No access'), ' rp-off') + '</div></div>'; }).join(''),
-    foot: '<button class="btn btn-ghost" data-act="closeModal">' + RX('إلغاء', 'Cancel') + '</button><button class="btn btn-primary" data-u="rpBkGo">' + ic('check') + '<span>' + RX('تطبيق في الصفحة', 'Apply on the page') + '</span></button>' });
+    foot: '<button class="btn btn-ghost" data-act="closeModal">' + RX('رجوع', 'Back') + '</button><button class="btn btn-primary" data-u="rpBkGo">' + ic('check') + '<span>' + RX('تطبيق في الصفحة', 'Apply on the page') + '</span></button>' });
 }
 // (UR) توحيد الأدوار: معاينة ما ينتقل من كل نظام إلى «الأدوار والصلاحيات»، ولا يُطبَّق شيء إلا بـ «تطبيق»
 async function urMigrate() {
@@ -5713,7 +5717,7 @@ function uRoleApp() {
     (isNew ? '' : '<button class="btn btn-ghost" data-u="rAssign">' + ic('users') + '<span>تعيينه لأشخاص</span></button><button class="btn btn-ghost" data-u="rDup">' + ic('copy') + '<span>نسخه كدور جديد</span></button>' +
       '<button class="btn btn-ghost" data-u="rArch">' + ic(r.archived ? 'undo' : 'x') + '<span>' + (r.archived ? 'إلغاء الأرشفة' : 'أرشفة') + '</span></button>' +
       (members ? '' : '<button class="btn btn-ghost" data-u="rDel">' + ic('x') + '<span>حذف</span></button>')) +
-    '<button class="btn btn-ghost" data-u="back">' + ic('undo') + '<span>إلغاء</span></button><button class="btn btn-primary" data-u="rSave">' + ic('save') + '<span>حفظ الدور</span></button></div></div>' +
+    '<button class="btn btn-ghost" data-u="back">' + ic('undo') + '<span>رجوع</span></button><button class="btn btn-primary" data-u="rSave">' + ic('save') + '<span>حفظ الدور</span></button></div></div>' +
     (members ? '<p class="u-muted u-note">دور له أصحاب لا يُحذف، يُؤرشف فقط فلا يُسند لأحد جديد ويبقى لأصحابه.</p>' : '');
 }
 
@@ -5730,7 +5734,7 @@ function uPicker(o) {
   U.pk = { sel: {}, o: o, people: people };
   openModal({ title: o.title, wide: true,
     body: (o.note ? '<p class="u-muted">' + esc(o.note) + '</p>' : '') + '<div class="input-wrap"><i data-ic="search"></i><input id="pkQ" type="search" placeholder="بحث بالاسم أو الإدارة أو المسمى" autocomplete="off"></div><div class="u-pk" id="pkList"></div>',
-    foot: '<button class="btn btn-ghost" data-act="closeModal">إلغاء</button><button class="btn btn-primary" data-u="pkGo" id="pkGo" disabled>' + ic('check') + '<span>' + esc(o.ok) + '</span></button>' });
+    foot: '<button class="btn btn-ghost" data-act="closeModal">رجوع</button><button class="btn btn-primary" data-u="pkGo" id="pkGo" disabled>' + ic('check') + '<span>' + esc(o.ok) + '</span></button>' });
   uPkDraw();
   const q = $('#pkQ'); if (q) q.oninput = () => uPkDraw();
 }
@@ -6010,7 +6014,7 @@ function uRolesDist() {
   if (down.length) h += '<section class="panel-box"><h3>' + ic('alert') + '<span>' + RX('تقل صلاحياتهم — اختر لكل شخص', 'Losing access — choose for each person') + '</span></h3>' + down.map(x => { const keep = U.rl.keep[x.id] !== false;
     return '<div class="rl-ch">' + who(x) + '<div class="what">' + x.ch.filter(c => c.down).map(ln).join('') + '</div><div class="rl-seg"><button class="' + (keep ? 'on' : '') + '" data-u="rlKeep" data-id="' + esc(x.id) + '" data-v="1">' + RX('إبقاء ما لديه كاستثناء', 'Keep as exception') + '</button><button class="' + (keep ? '' : 'on') + '" data-u="rlKeep" data-id="' + esc(x.id) + '" data-v="0">' + RX('تطبيق الجديد', 'Apply new') + '</button></div></div>'; }).join('') + '</section>';
   if (up.length) h += '<section class="panel-box"><h3>' + ic('plus') + '<span>' + RX('يُضاف لهم', 'Gain access') + ' (' + up.length + ')</span></h3>' + up.slice(0, U.rl.more ? 1000 : 30).map(x => '<div class="rl-ch">' + who(x) + '<div class="what">' + x.ch.map(ln).join('') + '</div><span></span></div>').join('') + (up.length > 30 && !U.rl.more ? '<button class="link-btn" data-u="rlMore">' + RX('عرض الكل', 'Show all') + '</button>' : '') + '</section>';
-  if (P.people.length) h += '<div class="savebar u-savebar rl-bar"><b>' + (S.lang === 'en' ? P.people.length + ' employees change' : P.people.length + ' موظفاً يتغيرون') + '</b><div class="savebar-actions"><button class="btn btn-ghost" data-u="back">' + ic('undo') + '<span>' + RX('إلغاء', 'Cancel') + '</span></button>' +
+  if (P.people.length) h += '<div class="savebar u-savebar rl-bar"><b>' + (S.lang === 'en' ? P.people.length + ' employees change' : P.people.length + ' موظفاً يتغيرون') + '</b><div class="savebar-actions"><button class="btn btn-ghost" data-u="back">' + ic('undo') + '<span>' + RX('رجوع', 'Back') + '</span></button>' +
     '<button class="btn btn-primary" data-u="rlApply"' + (boss ? '' : ' disabled title="' + RX('يحفظه المالك', 'Saved by the owner') + '"') + '>' + ic('save') + '<span>' + RX('حفظ', 'Save') + '</span></button></div></div>';
   return h;
 }
@@ -6040,7 +6044,7 @@ function rlPlacePick(pid) {
   openModal({ title: esc(RX('وحدة ', 'Unit for ') + rlPName(p)), wide: true,
     body: '<div class="rl-pp">' + tops.map(b).join('') + depts.map(d => '<div class="rl-ppd"><div class="rl-opts">' + b(d) + units.filter(s => s.parent === d.id).map(b).join('') + '</div></div>').join('') + '</div>' +
       '<div class="rl-row"><span class="rl-lab">' + RX('مكانه', 'Role in unit') + '</span><div class="rl-seg"><button class="' + (U.rl.pp.head || U.rl.pp.dep ? '' : 'on') + '" data-u="rlPpH" data-v="0">' + RX('عضو', 'Member') + '</button><button class="' + (U.rl.pp.dep ? 'on' : '') + '" data-u="rlPpH" data-v="2">' + RX('نائب', 'Deputy') + '</button><button class="' + (U.rl.pp.head ? 'on' : '') + '" data-u="rlPpH" data-v="1">' + RX('رئيس الوحدة', 'Unit head') + '</button></div></div>',
-    foot: '<button class="btn btn-ghost" data-act="closeModal">' + RX('إلغاء', 'Cancel') + '</button><button class="btn btn-primary" data-u="rlPpOk"' + (U.rl.pp.unit ? '' : ' disabled') + ' id="rlPpOk">' + ic('check') + '<span>' + RX('اختيار', 'Choose') + '</span></button>' });
+    foot: '<button class="btn btn-ghost" data-act="closeModal">' + RX('رجوع', 'Back') + '</button><button class="btn btn-primary" data-u="rlPpOk"' + (U.rl.pp.unit ? '' : ' disabled') + ' id="rlPpOk">' + ic('check') + '<span>' + RX('اختيار', 'Choose') + '</span></button>' });
 }
 // صفحة الموظف: أدواره (التلقائية والتي بالاسم) بدل «دوره العام»
 function uBundleSel(p, me) {
@@ -6340,7 +6344,7 @@ function ogUnitForm(title, u, kind, parent) {
   openModal({ title: '<span>' + esc(title) + '</span>', body: '<div class="form-stack"><label class="field"><span>الاسم</span><input class="inp" id="ogFName" maxlength="80" value="' + esc(u ? u.name : '') + '"></label>' +
     '<label class="field"><span>الاسم بالإنجليزية</span><input class="inp" id="ogFEn" dir="ltr" maxlength="80" value="' + esc(u ? u.nameEN || '' : '') + '"></label>' +
     '<div class="field"><span>الشركة</span><div class="seg" id="ogFCo">' + cos.map(c => '<button type="button" class="seg-btn' + (O.form.co === c.code ? ' on' : '') + '" data-og="fco" data-co="' + esc(c.code) + '">' + esc(c.nameAR) + '</button>').join('') + '</div></div><p class="u-err" id="ogFErr" hidden></p></div>',
-    foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button><button class="btn btn-primary" data-og="formOk">' + ic('check') + '<span>تم</span></button>' });
+    foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button><button class="btn btn-primary" data-og="formOk">' + ic('check') + '<span>تم</span></button>' });
   setTimeout(() => { const i = $('#ogFName'); if (i) i.focus(); }, 60);
 }
 function ogFormOk() {
@@ -6387,7 +6391,7 @@ function ogAddTop() {
 function ogPick(title, cur, none, cb) {
   O.pk = { cb: cb, q: '', cur: cur || '', none: none };
   openModal({ title: '<span>' + esc(title) + '</span>', body: '<div class="input-wrap og-pkq">' + ic('search') + '<input id="ogPkQ" type="search" placeholder="ابحث بالاسم أو المسمى أو الرقم" autocomplete="off"></div><div class="og-pk" id="ogPkL"></div>',
-    foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button>' });
+    foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button>' });
   ogPkDraw(); const q = $('#ogPkQ'); q.oninput = () => { O.pk.q = q.value; ogPkDraw(); }; setTimeout(() => q.focus(), 60);
 }
 function ogPkDraw() {
@@ -6407,7 +6411,7 @@ function ogMovePick(pid) {
   const p = ogP(pid); O.mv = pid; const T = ogTop();
   const opts = (T ? '<button class="og-pi" data-og="mvTo" data-id="' + esc(T.id) + '"><span class="og-dot"></span><span><b>' + esc(T.name) + '</b><small>مباشرة تحت ' + OG_GM + '</small></span></button>' : '') + ogDepts().map(d => '<button class="og-pi" data-og="mvTo" data-id="' + esc(d.id) + '"><span class="og-dot"></span><span><b>' + esc(d.name) + '</b><small>مباشرة تحت الإدارة</small></span></button>' +
     ogSecs(d.id).map(s => '<button class="og-pi og-pi-sec" data-og="mvTo" data-id="' + esc(s.id) + '"><span class="og-dot sec"></span><span><b>' + esc(s.name) + '</b><small>' + esc(d.name) + '</small></span></button>').join('')).join('');
-  openModal({ title: '<span>نقل «' + esc(ogN2(p.name)) + '»</span>', body: '<div class="og-pk">' + opts + '<button class="og-pi" data-og="mvTo" data-id=""><span class="og-dot none"></span><span><b>بلا مكان</b><small>يعود حسب قسمه في جسر</small></span></button></div>', foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button>' });
+  openModal({ title: '<span>نقل «' + esc(ogN2(p.name)) + '»</span>', body: '<div class="og-pk">' + opts + '<button class="og-pi" data-og="mvTo" data-id=""><span class="og-dot none"></span><span><b>بلا مكان</b><small>يعود حسب قسمه في جسر</small></span></button></div>', foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button>' });
 }
 async function ogSave() {
   if (!O.ops.length) return;
@@ -6432,7 +6436,7 @@ function ogFail(code, r) {
     foot: code === 'ERR_STALE' ? '<button class="btn btn-ghost" data-act="closeModal"><span>إبقاء تعديلاتي</span></button><button class="btn btn-primary" data-og="staleFix">' + ic('refresh') + '<span>عرض الهيكل الحالي</span></button>' : '<button class="btn btn-primary" data-act="closeModal">' + ic('check') + '<span>حسناً</span></button>' });
 }
 async function ogSeed() {
-  openModal({ title: '<span>تعبئة أولى للهيكل</span>', body: '<div id="ogSeedOut"><div class="u-wait"><span class="u-spin"></span><span>قراءة كوادر ومهام وإجراءات…</span></div></div>', foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button><button class="btn btn-primary" data-og="seedApply" id="ogSeedOk" disabled>' + ic('check') + '<span>اعتماد</span></button>' });
+  openModal({ title: '<span>تعبئة أولى للهيكل</span>', body: '<div id="ogSeedOut"><div class="u-wait"><span class="u-spin"></span><span>قراءة كوادر ومهام وإجراءات…</span></div></div>', foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button><button class="btn btn-primary" data-og="seedApply" id="ogSeedOk" disabled>' + ic('check') + '<span>اعتماد</span></button>' });
   let r; try { r = await api('u_orgSeed', { apply: false }); } catch (c) { const o = $('#ogSeedOut'); if (o) o.innerHTML = '<p class="u-err">' + esc(t(I18N.ar[c] ? c : 'ERR_NETWORK')) + '</p>'; return; }
   const out = $('#ogSeedOut'); if (!out) return;
   if (!r.ok) { out.innerHTML = '<p class="u-err">' + esc(r.code === 'ERR_EXISTS' ? 'الهيكل معرَّف بالفعل.' : t(I18N.ar[r.code] ? r.code : 'ERR_SERVER')) + '</p>'; return; }
@@ -6506,7 +6510,7 @@ function ogXlOpen() {
   O.xl = null;
   openModal({ wide: true, title: '<span>رفع الهيكل من Excel</span>', body:
     '<p class="u-muted">الملف المنزّل من هنا بعد تعديله، أو ملف بالأعمدة نفسها. لا يتغير شيء قبل «اعتماد».</p><div class="u-imbar"><label class="btn btn-ghost u-file">' + ic('upload') + '<span>اختيار الملف</span><input type="file" id="ogXlFile" accept=".xlsx" hidden></label><button class="btn btn-ghost" type="button" data-og="xlDown">' + ic('download') + '<span>' + esc(uL('تحميل النموذج', 'Download template')) + '</span></button></div><div id="ogXlOut"></div>',
-    foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button><button class="btn btn-primary" data-og="xlApply" id="ogXlApply" disabled>' + ic('check') + '<span>اعتماد</span></button>' });
+    foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button><button class="btn btn-primary" data-og="xlApply" id="ogXlApply" disabled>' + ic('check') + '<span>اعتماد</span></button>' });
   $('#ogXlFile').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) ogXlRead(f); };
 }
 // قراءة الملف وبناء التعديلات (دون إرسال شيء)
@@ -6714,9 +6718,9 @@ function ogClick(el, e) {
     const u = ogU(id), isD = u.kind === 'dept', n = O.w.people.filter(p => { const pl = ogPlace(p); return isD || u.kind === 'top' ? pl.d === id : pl.s === id; }).length;
     O.del = id;
     if (u.kind === 'top') return openModal({ title: '<span>حذف «' + esc(u.name) + '»؟</span>', body: '<p>يُحذف رأس الهيكل، ويعود رؤساء الإدارات إلى مديرهم في جسر' + (n ? '، و' + n + ' موظفاً تحته مباشرة يصبحون غير موزّعين.' : '.') + '</p><p class="u-muted">يتم الحذف عند «حفظ»، ويبقى في السجل.</p>',
-      foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button><button class="btn btn-danger" data-og="delOk">' + ic('trash') + '<span>حذف</span></button>' });
+      foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button><button class="btn btn-danger" data-og="delOk">' + ic('trash') + '<span>حذف</span></button>' });
     return openModal({ title: '<span>حذف ' + (isD ? 'الإدارة' : 'القسم') + ' «' + esc(u.name) + '»؟</span>', body: '<p>' + (isD ? 'تُحذف الإدارة وأقسامها (' + ogSecs(id).length + ')، ' : 'يُحذف القسم، ') + (n ? 'و' + n + ' موظفاً فيها ' + (isD ? 'يصبحون غير موزّعين.' : 'ينتقلون مباشرة تحت الإدارة.') : 'ولا أحد فيها.') + '</p><p class="u-muted">يتم الحذف عند «حفظ»، وتبقى في السجل.</p>',
-      foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button><button class="btn btn-danger" data-og="delOk">' + ic('trash') + '<span>حذف</span></button>' });
+      foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button><button class="btn btn-danger" data-og="delOk">' + ic('trash') + '<span>حذف</span></button>' });
   }
   if (k === 'delOk') {
     const u = ogU(O.del), gone = [u.id].concat(u.kind === 'dept' ? ogSecs(u.id).map(s => s.id) : []);
@@ -6739,7 +6743,7 @@ function ogClick(el, e) {
   if (k === 'alias') {
     O.al = el.dataset.j;
     const opts = ogDepts().map(d => '<button class="og-pi" data-og="alTo" data-id="' + esc(d.id) + '"><span class="og-dot"></span><span><b>' + esc(d.name) + '</b></span></button>' + ogSecs(d.id).map(s => '<button class="og-pi og-pi-sec" data-og="alTo" data-id="' + esc(s.id) + '"><span class="og-dot sec"></span><span><b>' + esc(s.name) + '</b><small>' + esc(d.name) + '</small></span></button>').join('')).join('');
-    return openModal({ title: '<span>ربط «' + esc(O.al) + '» من جسر</span>', body: '<p class="u-muted">من قسمه في جسر «' + esc(O.al) + '» ولم يُحدَّد مكانه يدخل الوحدة المختارة، الآن ومع كل استيراد قادم.</p><div class="og-pk">' + opts + '</div>', foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button>' });
+    return openModal({ title: '<span>ربط «' + esc(O.al) + '» من جسر</span>', body: '<p class="u-muted">من قسمه في جسر «' + esc(O.al) + '» ولم يُحدَّد مكانه يدخل الوحدة المختارة، الآن ومع كل استيراد قادم.</p><div class="og-pk">' + opts + '</div>', foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button>' });
   }
   if (k === 'alTo') { const u = ogU(id); O.w.units.forEach(x => { x.jisr = (x.jisr || []).filter(n => ogKey(n) !== ogKey(O.al)); }); u.jisr = (u.jisr || []).concat([O.al]); closeModal(true); return ogOp({ t: 'alias', unit: id, jisr: O.al }); }
 }
@@ -6765,7 +6769,7 @@ function ogPersonClick(el) {
     const p = U.d.people.find(x => x.id === U.id); if (!p) return;
     return openModal({ title: '<span>حذف «' + esc(ogN2(p.name)) + '» نهائياً؟</span>', body: '<p>أُضيف يدوياً ولم يدخل أي نظام. سيُحذف من سوار | SIWAR ومن الأنظمة كلها مع حسابه وصلاحياته، ولا يمكن التراجع.</p>' +
       '<label class="field"><span>سبب الحذف</span><textarea class="inp" id="ogDelWhy" rows="2" maxlength="200" placeholder="مثل: أُضيف للتجربة"></textarea></label><p class="u-err" id="ogDelErr" hidden></p>',
-      foot: '<button class="btn btn-ghost" data-act="closeModal"><span>إلغاء</span></button><button class="btn btn-danger" data-og="pDelOk" id="ogDelOk" disabled>' + ic('trash') + '<span>حذف نهائي</span></button>' }), setTimeout(() => { const w = $('#ogDelWhy'); if (w) { w.oninput = () => { $('#ogDelOk').disabled = w.value.trim().length < 3; }; w.focus(); } }, 60);
+      foot: '<button class="btn btn-ghost" data-act="closeModal"><span>رجوع</span></button><button class="btn btn-danger" data-og="pDelOk" id="ogDelOk" disabled>' + ic('trash') + '<span>حذف نهائي</span></button>' }), setTimeout(() => { const w = $('#ogDelWhy'); if (w) { w.oninput = () => { $('#ogDelOk').disabled = w.value.trim().length < 3; }; w.focus(); } }, 60);
   }
   if (k === 'pDelOk') return ogDelete();
 }
@@ -6784,7 +6788,7 @@ async function ogDelete() {
 document.addEventListener('click', e => { const el = e.target.closest('[data-og="goOrg"],[data-og="pDel"],[data-og="pDelOk"],[data-og="leaveDrop"]'); if (!el) return; e.preventDefault(); e.stopImmediatePropagation(); ogPersonClick(el); }, true);
 
 function uConfirm(msg, yes, no) {
-  openModal({ title: 'تأكيد', body: '<p>' + esc(msg) + '</p>', foot: '<button class="btn btn-ghost" data-u="cNo">إلغاء</button><button class="btn btn-primary" data-u="cYes">نعم، احفظ</button>' });
+  openModal({ title: 'تأكيد', body: '<p>' + esc(msg) + '</p>', foot: '<button class="btn btn-ghost" data-u="cNo">رجوع</button><button class="btn btn-primary" data-u="cYes">نعم، احفظ</button>' });
   U.cf = { yes: yes, no: no };
 }
 function uOnClick(el, e) {
